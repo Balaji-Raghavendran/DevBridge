@@ -1,2 +1,2 @@
 # DevBridge
-This is Repository is created for my final year project.
+This Repository is created for my final year project.
