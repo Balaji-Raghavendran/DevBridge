@@ -23,3 +23,4 @@ status enum('open','resolved') default 'open',
 created_at timestamp default current_timestamp,
 foreign key (user_id) references users(id)
 );
+
