@@ -48,12 +48,26 @@ foreign key (user_id) references users(id)
 CREATE TABLE upvotes(
     id INT auto_increment primary key,
     solution_id INT not null,
-    users_id INT not null,
+    user_id INT not null,
     created_at timestamp default current_timestamp,
     foreign key (solution_id) references solutions(id),
-    foreign key (users_id) references users(id),
-    unique (solution_id,users_id)
+    foreign key (user_id) references users(id),
+    unique (solution_id,user_id)
 );
+
+CREATE TABLE bookmarks(
+    id INT auto_increment primary key,
+    user_id INT not null,
+    issue_id INT not null,
+    created_at timestamp default current_timestamp,
+    foreign key (user_id) references users(id),
+    foreign key (issue_id) references issues(id),
+    unique (issue_id,user_id)
+
+);
+
+
+
 
 
 
