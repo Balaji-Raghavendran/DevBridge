@@ -66,6 +66,17 @@ CREATE TABLE bookmarks(
 
 );
 
+CREATE TABLE solution_feedback(
+    id INT auto_increment primary key,
+    user_id INT not null,
+    solution_id INT not null,
+    outcome enum('resolved','partial','not_resolved') not null,
+    created_at timestamp default current_timestamp,
+    foreign key(user_id) references users(id),
+    foreign key(solution_id) references solutions(id),
+    unique (solution_id,user_id)
+);
+
 
 
 
