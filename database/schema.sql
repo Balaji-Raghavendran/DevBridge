@@ -24,18 +24,19 @@ created_at timestamp default current_timestamp,
 foreign key (user_id) references users(id)
 );
 
-create table issues(
+create table solutions(
 id int auto_increment primary key,
+issue_id int not null,
 user_id int not null,
-title varchar(255) not null,
 description text not null,
-error_message text not null,
-code_snippet text,
-category varchar(50) not null,
-technology varchar(50) not null,
-status enum('open','resolved') default 'open',
+is_verified boolean default false,
 created_at timestamp default current_timestamp,
+foreign key (issue_id) references issues(id),
 foreign key (user_id) references users(id)
 );
+
+
+
+
 
 
