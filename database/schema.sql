@@ -35,6 +35,17 @@ foreign key (issue_id) references issues(id),
 foreign key (user_id) references users(id)
 );
 
+create table comments(
+id int auto_increment primary key,
+issue_id int not null,
+user_id int not null,
+comment_text text not null,
+created_at timestamp default current_timestamp,
+foreign key (issue_id) references issues(id),
+foreign key (user_id) references users(id)
+);
+
+
 
 
 
