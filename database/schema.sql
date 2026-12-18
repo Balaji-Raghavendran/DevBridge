@@ -77,6 +77,8 @@ CREATE TABLE solution_feedback(
     unique (solution_id,user_id)
 );
 
+select * from users;
+
 
 
 
