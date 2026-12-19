@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from  werkzeug.security import generate_password_hash
+from  werkzeug.security import generate_password_hash, check_password_hash
 from db import get_connection
 import mysql.connector
 
@@ -30,10 +30,35 @@ def register():
                 cursor.close()
             if connection is not None:
                 connection.close()
+
             
                         
-    return render_template("register.html")    
+    return render_template("register.html") 
 
+@app.route("/login", methods=["GET","POST"])
+def login():
+    if request.method == "POST":
+        email = request.form["email"]
+        password = request.form["password"]
+
+        connection = None
+        cursor = None
+        try:
+            connection = get_connection()
+            cursor = connection.cursor()
+            cursor.execute("SELECT id, name, password, role FROM users WHERE email = %s", (email,)) 
+            user = cursor.fetchone()
+        finally:
+            if cursor is not None:
+                cursor.close()
+            if connection is not None:
+                connection.close()
+
+        if user is not None and check_password_hash(user[2], password):
+            return "Login successful"
+        return "wrong email or password"
+
+    return render_template("login.html")
 
 
 if __name__ == "__main__":
