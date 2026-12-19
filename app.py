@@ -1,17 +1,38 @@
-from flask import Flask, render_template, request    #render template finds the HTML file and request holds everything which is received as a request
-
+from flask import Flask, render_template, request
+from  werkzeug.security import generate_password_hash
+from db import get_connection
+import mysql.connector
 
 app = Flask(__name__)
 
-@app.route("/register", methods=["GET","POST"])    #methods receives the request type GET: the browser asking to see the page and POST: delivering the data
+@app.route("/register", methods=["GET","POST"])    
 def register():
-    if request.method == "POST":     #if the request method was POST
-        name = request.form["name"]           #the [] inside values must match the form's name = " " attribute values
+    if request.method == "POST":     
+        name = request.form["name"]           
         email = request.form["email"]
         password = request.form["password"]
-        print(name, email, password)            #prints the provided values
-        return "Received"                       
-    return render_template("register.html")    #finds the file and send it as a page to the browser. 
+        hashed = generate_password_hash(password)
+        print(name, email)
+        connection = None
+        cursor = None
+        try:
+            connection = get_connection()     
+            cursor = connection.cursor()
+            query = "INSERT INTO users (name, email, password) VALUES (%s, %s, %s)"
+            cursor.execute(query, (name, email, hashed))
+            connection.commit()
+            return "Registered successfully"
+        except mysql.connector.errors.IntegrityError:
+            return "This email is already registered"
+             
+        finally:
+            if cursor is not None:
+                cursor.close()
+            if connection is not None:
+                connection.close()
+            
+                        
+    return render_template("register.html")    
 
 
 
