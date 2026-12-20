@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, redirect, url_for
 from  werkzeug.security import generate_password_hash, check_password_hash
 from db import get_connection
 import mysql.connector
@@ -71,6 +71,11 @@ def login():
 @app.route("/whoami")
 def whoami():
     return f"loggin in as {session.get('name')}"
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
 
 
 if __name__ == "__main__":
