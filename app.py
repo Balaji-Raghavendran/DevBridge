@@ -70,7 +70,7 @@ def login():
 
 @app.route("/whoami")
 def whoami():
-    return f"loggin in as {session.get('name')}"
+    return f"logged in as {session.get('name')}"
 
 @app.route("/logout")
 def logout():
