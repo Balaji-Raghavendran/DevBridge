@@ -1,9 +1,14 @@
-from flask import Flask, render_template, request
+import os
+from flask import Flask, render_template, request, session
 from  werkzeug.security import generate_password_hash, check_password_hash
 from db import get_connection
 import mysql.connector
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = os.getenv("SECRET_KEY")
 
 @app.route("/register", methods=["GET","POST"])    
 def register():
@@ -55,10 +60,17 @@ def login():
                 connection.close()
 
         if user is not None and check_password_hash(user[2], password):
+            session["user_id"] = user[0]
+            session["name"] = user[1]
+            session["role"] = user[3]
             return "Login successful"
         return "wrong email or password"
 
     return render_template("login.html")
+
+@app.route("/whoami")
+def whoami():
+    return f"loggin in as {session.get('name')}"
 
 
 if __name__ == "__main__":
