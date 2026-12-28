@@ -10,6 +10,10 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
 
+@app.route("/")
+def home_page():
+    return render_template("home.html")
+
 @app.route("/register", methods=["GET","POST"])    
 def register():
     if request.method == "POST":     
@@ -63,7 +67,7 @@ def login():
             session["user_id"] = user[0]
             session["name"] = user[1]
             session["role"] = user[3]
-            return "Login successful"
+            return redirect(url_for("home_page"))
         return "wrong email or password"
 
     return render_template("login.html")
