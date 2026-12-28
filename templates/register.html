@@ -1,7 +1,7 @@
-<!DOCTYPE html>
-<html>
-    <head><title>Register - DevBridge</title></head>
-    <body>
+{% extends "base.html" %}
+{% block title %}Register - DevBridge{% endblock %}
+{% block content %}
+<div class="card">
         <h1>Register</h1>
         <form method="post" action="/register">
             <label>Name</label>
@@ -12,5 +12,6 @@
             <input type="password" name="password" required>
             <button type="submit">Register</button>
         </form>
-    </body>
-</html>
+</div>
+{% endblock %}
+    

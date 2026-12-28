@@ -30,7 +30,7 @@ def register():
             query = "INSERT INTO users (name, email, password) VALUES (%s, %s, %s)"
             cursor.execute(query, (name, email, hashed))
             connection.commit()
-            return "Registered successfully"
+            return redirect(url_for("login"))
         except mysql.connector.errors.IntegrityError:
             return "This email is already registered"
              

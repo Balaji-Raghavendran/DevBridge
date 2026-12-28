@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Login - DevBridge{% endblock %}
 {% block content %}
+<div class="card">
 <h1>Login - DevBridge</h1>
         <form method="post" action="/login">
             <label>Email</label>
@@ -9,5 +10,6 @@
             <input type="password" name="password" required>
             <button type="submit">Login</button>
         </form>
+</div>
     
     {% endblock %}
